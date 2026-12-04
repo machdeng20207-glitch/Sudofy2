@@ -128,5 +128,157 @@
     </div>
   </header>
 
+  <!-- =========================================================================
+       MAIN APP SHELL
+  ========================================================================== -->
+  <main id="app-shell" class="max-w-7xl mx-auto w-full px-4 sm:px-6 pt-5 space-y-8 transition-all duration-300">
+
+    <!-- 0. FEATURED JUBA PLAYLIST BANNER -->
+    <section class="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-[#0d281b] via-[#08150f] to-[#050a07] p-6 sm:p-8 shadow-2xl">
+      <div class="pointer-events-none absolute -right-12 -top-12 w-72 h-72 rounded-full border-[24px] border-emerald-400/10"></div>
+      <div class="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full border-[20px] border-emerald-300/[0.06]"></div>
+
+      <div class="relative z-10 max-w-2xl space-y-3">
+        <div class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-emerald-400">
+          <span>III</span>
+          <span>FEATURED JUBA PLAYLIST</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-[1.08]">
+          South Sudan's sound,<br/>all in one place.
+        </h2>
+        <p class="text-sm sm:text-base text-zinc-300/90 max-w-lg leading-relaxed">
+          Discover emerging voices and hometown favorites from Juba and beyond.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-3">
+          <button onclick="playAllSongsGlobal()" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-emerald-400 hover:bg-emerald-300 active:scale-[0.99] text-zinc-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+            <span>▶</span>
+            <span>Play all</span>
+          </button>
+          <button onclick="openAuthModal('signup', 'artist')" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-zinc-900/90 hover:bg-zinc-800 border border-white/15 text-white font-bold text-sm transition cursor-pointer">
+            <span>⤴</span>
+            <span>Submit a track</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. HERO SPOTLIGHT -->
+    <section id="hero-banner" class="relative overflow-hidden rounded-3xl border border-emerald-500/35 bg-gradient-to-br from-[#0c1f16] via-[#07130d] to-[#040907] p-5 sm:p-7 shadow-2xl">
+      <img
+        src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+        onerror="this.onerror=null; this.src='https://placehold.co/1000x500/0b291a/34d399?text=Junubify+Spotlight';"
+        alt="Chief Butee — O.G."
+        class="absolute inset-0 w-full h-full object-cover opacity-25"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#040907] via-[#06120c]/85 to-transparent"></div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-2.5 max-w-xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
+            <span>✦ TRACK OF THE WEEK · #01</span>
+            <span>•</span>
+            <span>148.5K LISTENS</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white">O.G. — Chief Butee</h1>
+          <p class="text-xs sm:text-sm text-zinc-300">Fresh voices. Deep roots. Pure Juba energy. Tap any genre, radio station, or mix below — every catalogue includes 3 playable audio tracks.</p>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-2">
+            <button onclick="playSpecificTrack('juba-afrobeat', 0)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-400 hover:bg-emerald-300 active:scale-95 text-zinc-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition cursor-pointer">
+              <span>▶</span>
+              <span>Play featured track</span>
+            </button>
+            <button onclick="openMyMusicModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs transition cursor-pointer">
+              <span>🎧</span>
+              <span>My music</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick 3-Track Sample Bar inside Hero -->
+        <div class="bg-black/55 backdrop-blur-xl border border-emerald-500/30 rounded-2xl p-4 lg:w-80 shrink-0 space-y-2">
+          <div class="flex items-center justify-between text-[11px] font-bold text-emerald-300">
+            <span>JUBA AFROBEAT SAMPLES</span>
+            <span>3 TRACKS</span>
+          </div>
+          <div id="hero-quick-tracks" class="space-y-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EXPLORE JUBA GENRES (with functional search button & filter) -->
+    <section data-section="music" class="space-y-3.5">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-400 block">EXPLORE</span>
+          <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2 tracking-tight">
+            <span class="w-6 h-6 rounded-full border-2 border-emerald-400 text-emerald-400 inline-flex items-center justify-center text-xs">🧭</span>
+            <span>Explore Juba Genres</span>
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="genre-search-btn" onclick="toggleGenreSearch()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-extrabold text-xs transition cursor-pointer shadow-md" title="Search Juba genres, artists, and tracks">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Search</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Genre & Track Search Bar -->
+      <div id="genre-search-panel" class="hidden rounded-2xl bg-zinc-900/90 border border-emerald-400/35 p-3.5 space-y-3">
+        <div class="flex items-center gap-2">
+          <input id="genre-search-input" type="text" oninput="handleGenreSearchInput()" placeholder="Search Juba genres, artists (Chief Butee, Kenny Sol...), or songs..." class="flex-1 px-3.5 py-2 rounded-xl bg-black/50 border border-white/15 focus:border-emerald-400 text-xs text-white placeholder-zinc-400 outline-none" />
+          <button onclick="clearGenreSearch()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-zinc-200 cursor-pointer">Clear</button>
+        </div>
+        <div id="genre-search-results" class="hidden space-y-2 pt-1 border-t border-white/10"></div>
+      </div>
+
+      <div id="genres-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></div>
+    </section>
+
+    <!-- 3. ARTIST PROFILE HUB -->
+    <section data-section="music" class="space-y-3.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-400 block">ARTIST PROFILE</span>
+          <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2 tracking-tight">
+            <span class="text-emerald-400">🎤</span>
+            <span>Artist profiles</span>
+          </h2>
+        </div>
+        <span class="text-xs text-zinc-400 hidden sm:inline">Tap an artist to open their catalogue</span>
+      </div>
+
+      <div class="flex items-center gap-3.5 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="openCatalogueDrawer('juba-afrobeat')" class="flex items-center gap-2.5 pr-4 pl-1.5 py-1.5 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-white/10 shrink-0 cursor-pointer transition">
+          <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="Chief Butee" class="w-9 h-9 rounded-full object-cover" />
+          <div class="text-left">
+            <p class="text-xs font-bold text-white leading-tight">Chief Butee</p>
+            <p class="text-[10px] text-emerald-400 leading-tight">Artist · Juba Afrobeat</p>
+          </div>
+        </button>
+
+        <button onclick="openCatalogueDrawer('radio-kenny')" class="flex items-center gap-2.5 pr-4 pl-1.5 py-1.5 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-white/10 shrink-0 cursor-pointer transition">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="Kenny Sol" class="w-9 h-9 rounded-full object-cover" />
+          <div class="text-left">
+            <p class="text-xs font-bold text-white leading-tight">Kenny Sol</p>
+            <p class="text-[10px] text-zinc-400 leading-tight">Artist · East Africa Radio</p>
+          </div>
+        </button>
+
+        <button onclick="openCatalogueDrawer('radio-theben')" class="flex items-center gap-2.5 pr-4 pl-1.5 py-1.5 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-white/10 shrink-0 cursor-pointer transition">
+          <img src="https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="The Ben" class="w-9 h-9 rounded-full object-cover" />
+          <div class="text-left">
+            <p class="text-xs font-bold text-white leading-tight">The Ben</p>
+            <p class="text-[10px] text-zinc-400 leading-tight">Artist · Spotlight Mix</p>
+          </div>
+        </button>
+      </div>
+
+      <div id="new-releases-row" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 pt-1"></div>
+    </section>
+  </main>
+
 </body>
 </html>

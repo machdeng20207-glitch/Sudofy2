@@ -1,0 +1,65 @@
+<!-- =========================================================================
+     FULL-SCREEN NOW PLAYING PLAYER MODAL
+========================================================================== -->
+<div id="full-player-modal" class="fixed inset-0 z-50 bg-[#040907]/95 backdrop-blur-2xl hidden flex-col justify-between p-4 sm:p-8 overflow-y-auto pb-28">
+  <div class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div class="absolute -top-28 left-1/2 -translate-x-1/2 w-[520px] h-[340px] rounded-full bg-emerald-500/15 blur-3xl"></div>
+  </div>
+
+  <div class="relative z-10 max-w-md mx-auto w-full flex-1 flex flex-col justify-between gap-4 sm:gap-5">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-[11px] font-semibold text-zinc-400">⇄ Swipe left or right to go back</span>
+      <div class="text-center min-w-0">
+        <span id="fp-context" class="block text-[10px] font-extrabold uppercase tracking-widest text-emerald-400 truncate">PLAYING FROM JUNUBIFY</span>
+        <span class="inline-flex items-center gap-1.5 text-xs font-black text-white"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span>NOW PLAYING</span></span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="toggleCurrentLike()" id="fp-top-like-btn" class="w-10 h-10 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 flex items-center justify-center text-emerald-400 transition cursor-pointer" aria-label="Like Song" title="Liked Song">♥</button>
+        <button onclick="shareCurrentTrack()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/15 flex items-center justify-center text-white transition cursor-pointer" aria-label="Share"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-white/[0.05] border border-white/10 text-[11px] font-extrabold">
+      <button id="fp-tab-player" onclick="switchPlayerTab('player')" class="fp-tab py-1.5 rounded-xl bg-emerald-400 text-zinc-950 transition cursor-pointer">Player</button>
+      <button id="fp-tab-lyrics" onclick="switchPlayerTab('lyrics')" class="fp-tab py-1.5 rounded-xl text-zinc-300 hover:text-white transition cursor-pointer">Lyrics</button>
+      <button id="fp-tab-artist" onclick="switchPlayerTab('artist')" class="fp-tab py-1.5 rounded-xl text-zinc-300 hover:text-white transition cursor-pointer">Artist</button>
+      <button id="fp-tab-queue" onclick="switchPlayerTab('queue')" class="fp-tab py-1.5 rounded-xl text-zinc-300 hover:text-white transition cursor-pointer">Queue</button>
+    </div>
+
+    <div id="fp-panel-player" class="space-y-3">
+      <div class="relative mx-auto w-full max-w-[270px] sm:max-w-[290px] aspect-square rounded-3xl overflow-hidden border border-emerald-400/35 shadow-[0_24px_60px_rgba(16,185,129,0.28)]">
+        <img id="fp-art" src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Cover" class="w-full h-full object-cover" />
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-3"><canvas id="fp-spectrum-canvas" class="w-full h-9 block rounded-lg"></canvas></div>
+      </div>
+    </div>
+
+    <div id="fp-panel-lyrics" class="hidden rounded-3xl bg-white/[0.04] border border-white/10 p-4 max-h-[290px] overflow-y-auto space-y-2.5">
+      <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-widest text-emerald-400 pb-1 border-b border-white/10"><span>Synced Studio Lyrics</span><span>Tap line to jump</span></div>
+      <div id="fp-lyrics-list" class="space-y-2 text-sm font-bold"></div>
+    </div>
+
+    <div id="fp-panel-artist" class="hidden rounded-3xl bg-white/[0.04] border border-white/10 p-4 space-y-3">
+      <div class="flex items-center justify-between gap-3"><div class="min-w-0"><span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400 block">FEATURED ARTIST</span><h3 id="fp-artist-name" class="text-lg font-black text-white truncate">Chief Butee</h3><p id="fp-artist-stats" class="text-xs text-emerald-300 font-semibold">148.5K monthly listeners · Juba, South Sudan</p></div><button onclick="toggleFollowArtist()" id="fp-follow-btn" class="px-4 py-2 rounded-full bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-extrabold text-xs shrink-0 transition cursor-pointer">Follow</button></div>
+      <p id="fp-artist-bio" class="text-xs text-zinc-300 leading-relaxed">Bringing authentic South Sudanese rhythms, modern Afrobeat grooves, and vibrant Juba studio energy to listeners across East Africa and the diaspora.</p>
+      <div id="fp-artist-albums" class="space-y-2 pt-2 border-t border-white/10"></div><div id="fp-artist-more-songs" class="space-y-2 pt-2 border-t border-white/10"></div>
+    </div>
+
+    <div id="fp-panel-queue" class="hidden rounded-3xl bg-white/[0.04] border border-white/10 p-4 max-h-[290px] overflow-y-auto space-y-2"><span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400 block">UP NEXT IN CATALOGUE</span><div id="fp-queue-list" class="space-y-2"></div></div>
+
+    <div class="flex items-center justify-between gap-3"><div class="min-w-0"><span id="fp-genre" class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400 block">JUBA AFROBEAT</span><h2 id="fp-title" class="text-2xl sm:text-3xl font-black text-white truncate">O.G.</h2><p id="fp-artist" class="text-sm sm:text-base font-semibold text-zinc-300 truncate">Chief Butee</p></div><button onclick="toggleCurrentLike()" id="fp-like-btn" class="w-11 h-11 rounded-full bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-emerald-400 transition cursor-pointer">♥</button></div>
+
+    <div class="space-y-1.5"><input id="fp-scrub" type="range" min="0" max="185" value="0" oninput="seekTo(this.value)" class="junub-range w-full" style="background: linear-gradient(to right, #34d399 0%, #27272a 0%);"/><div class="flex justify-between text-xs font-bold text-zinc-400 tabular-nums"><span id="fp-elapsed" class="text-emerald-300">0:00</span><span id="fp-duration">3:05</span></div></div>
+
+    <div class="flex items-center justify-between px-1 sm:px-2"><button onclick="cycleRepeatMode()" id="fp-repeat-btn" class="px-2.5 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-xs font-extrabold text-zinc-300 hover:text-white transition cursor-pointer" title="Repeat Mode">🔁 Off</button><button onclick="prevTrack()" class="w-12 h-12 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition cursor-pointer">⏮</button><button onclick="togglePlayPause()" id="fp-play-btn" class="w-16 h-16 rounded-full bg-emerald-400 hover:bg-emerald-300 active:scale-95 text-zinc-950 flex items-center justify-center shadow-[0_0_32px_rgba(52,211,153,0.5)] transition cursor-pointer">▶</button><button onclick="nextTrack()" class="w-12 h-12 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition cursor-pointer">⏭</button><button onclick="downloadHtmlFile()" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-emerald-300 transition cursor-pointer" title="Save HTML File">⬇</button></div>
+
+    <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/5 border border-white/10"><span class="text-emerald-400 text-sm">🔊</span><input id="fp-volume" type="range" min="0" max="100" value="80" oninput="setPlayerVolume(this.value)" class="junub-range flex-1" style="background: linear-gradient(to right, #34d399 80%, #27272a 80%);"/><span id="fp-vol-label" class="text-xs font-bold text-zinc-300 tabular-nums">80%</span></div>
+
+    <div id="fp-live-extras" class="rounded-3xl bg-white/[0.04] border border-white/10 p-4 space-y-3.5">
+      <div class="rounded-2xl bg-black/35 border border-emerald-400/20 p-3.5 space-y-2"><div class="flex items-center justify-between"><span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">LIVE LYRICS</span><span class="text-[10px] font-semibold text-zinc-400">Tap line to seek</span></div><div id="fp-below-lyrics-list" class="space-y-1.5 text-xs font-bold max-h-40 overflow-y-auto pr-1"></div></div>
+      <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-white/10"><div class="min-w-0"><span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400 block">ABOUT THE ARTIST</span><h3 id="fp-below-artist-name" class="text-base font-black text-white truncate">Chief Butee</h3><p id="fp-below-artist-meta" class="text-[11px] text-zinc-300 truncate">148.5K monthly listeners · Juba, South Sudan · 112 BPM</p></div><button onclick="toggleFollowArtist()" id="fp-below-follow-btn" class="px-3.5 py-1.5 rounded-full bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-extrabold text-[11px] shrink-0 transition cursor-pointer">Follow</button></div>
+      <p id="fp-below-artist-bio" class="text-xs text-zinc-300 leading-relaxed">Bringing authentic South Sudanese rhythms, modern Afrobeat grooves, and vibrant Juba studio energy to listeners across East Africa and the diaspora.</p>
+      <div class="space-y-2 pt-2 border-t border-white/10"><div class="flex items-center justify-between"><span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">ALBUMS &amp; MORE BY ARTIST</span><span id="fp-below-album-count" class="text-[10px] font-bold text-zinc-400">2 Albums · Collabs</span></div><div id="fp-below-artist-discography" class="space-y-2"></div></div>
+      <div class="space-y-2 pt-1"><div class="flex items-center justify-between"><span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">SUGGESTED WHILE PLAYING</span><span id="fp-playing-badge" class="text-[10px] font-bold text-zinc-400">Tap to queue</span></div><div id="fp-below-suggestions" class="space-y-2"></div></div>
+    </div>
+  </div>
+</div>

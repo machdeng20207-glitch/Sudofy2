@@ -9,26 +9,27 @@
 <body style="margin:0;background:#040907;color:#fff;font-family:Inter,system-ui,sans-serif;min-height:100vh;display:grid;place-items:center">
   <p id="loading">Loading Junubify…</p>
   <script>
-    (async function loadAppWithPlayer() {
+    (async function loadAppWithPlayerAndNavigation() {
       const loading = document.getElementById('loading');
       try {
-        // Keep the existing app document intact and layer the player modal into its body.
-        const appUrl = 'https://raw.githubusercontent.com/machdeng20207-glitch/Sudofy2/a0701cad7e0e249d0ebba5f9595f2c1b9bd165e8/index.html';
-        const [appResponse, playerResponse] = await Promise.all([
-          fetch(appUrl),
-          fetch('./player-modal.html')
+        const base = 'https://raw.githubusercontent.com/machdeng20207-glitch/Sudofy2/a0701cad7e0e249d0ebba5f9595f2c1b9bd165e8/index.html';
+        const [appResponse, playerResponse, navigationResponse] = await Promise.all([
+          fetch(base),
+          fetch('./player-modal.html'),
+          fetch('./bottom-navigation-profile.html')
         ]);
-        if (!appResponse.ok || !playerResponse.ok) {
-          throw new Error('Could not load the app or player markup.');
+        if (!appResponse.ok || !playerResponse.ok || !navigationResponse.ok) {
+          throw new Error('Could not load the app or one of its interface components.');
         }
-        const [appHtml, playerHtml] = await Promise.all([
+        const [appHtml, playerHtml, navigationHtml] = await Promise.all([
           appResponse.text(),
-          playerResponse.text()
+          playerResponse.text(),
+          navigationResponse.text()
         ]);
         document.open();
         document.write(appHtml);
         document.close();
-        document.body.insertAdjacentHTML('beforeend', playerHtml);
+        document.body.insertAdjacentHTML('beforeend', playerHtml + navigationHtml);
       } catch (error) {
         console.error(error);
         if (loading) {

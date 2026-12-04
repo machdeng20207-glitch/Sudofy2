@@ -1,0 +1,68 @@
+<!-- =========================================================================
+     PERSISTENT BOTTOM MINI-PLAYER + 5-TAB APP NAV BAR
+========================================================================== -->
+<div class="fixed bottom-0 inset-x-0 z-40 bg-gradient-to-t from-[#030705] via-[#040907]/95 to-transparent pt-2">
+  <div class="max-w-4xl mx-auto px-3 pb-2 space-y-1.5">
+    <div onclick="openFullPlayer()" class="rounded-2xl bg-[#0e2a25]/95 hover:bg-[#133831] backdrop-blur-xl border border-emerald-400/35 px-3 py-2 shadow-2xl flex items-center justify-between gap-3 cursor-pointer transition relative overflow-hidden">
+      <div id="mini-progress-bar" class="absolute bottom-0 left-0 h-[2.5px] bg-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img id="mini-art" src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="Art" class="w-10 h-10 rounded-xl object-cover shrink-0 border border-white/15" />
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5"><span id="mini-title" class="text-xs sm:text-sm font-extrabold text-white truncate">O.G.</span><span class="text-zinc-400">•</span><span id="mini-artist" class="text-xs font-semibold text-zinc-200 truncate">Chief Butee</span></div>
+          <div class="flex items-center gap-1 text-[11px] font-bold text-emerald-400 truncate"><span>🎧</span><span id="mini-device">Juba Afrobeat · 148.5K listens</span></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0" onclick="event.stopPropagation()">
+        <div id="mini-eq" class="hidden items-end gap-0.5 h-3.5 mr-1"><span class="eq-bar w-0.5 h-full bg-emerald-400 rounded-full"></span><span class="eq-bar w-0.5 h-full bg-emerald-400 rounded-full"></span><span class="eq-bar w-0.5 h-full bg-emerald-400 rounded-full"></span></div>
+        <button onclick="prevTrack()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-white font-black flex items-center justify-center text-xs cursor-pointer" title="Previous Track">⏮</button>
+        <button onclick="toggleTrackLikeByKey(`${appState.activeCatalogueId}-${appState.activeTrackIndex}`, event)" id="mini-like-btn" class="w-8 h-8 rounded-full bg-emerald-400 text-zinc-950 font-black flex items-center justify-center text-xs cursor-pointer" title="Liked Song">✓</button>
+        <button onclick="togglePlayPause()" id="mini-play-btn" class="w-9 h-9 rounded-full bg-white hover:bg-emerald-300 text-zinc-950 font-black flex items-center justify-center shadow-md cursor-pointer" title="Play / Pause">▶</button>
+        <button onclick="nextTrack()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-white font-black flex items-center justify-center text-xs cursor-pointer" title="Next Track">⏭</button>
+      </div>
+    </div>
+    <nav class="flex items-center justify-around py-1 text-[10px] sm:text-[11px] font-bold text-zinc-400">
+      <button onclick="closeYourLibraryModal(); window.scrollTo({top:0, behavior:'smooth'})" class="flex flex-col items-center gap-0.5 text-white cursor-pointer"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></button>
+      <button onclick="closeYourLibraryModal(); toggleGenreSearch(true);" class="flex flex-col items-center gap-0.5 hover:text-white cursor-pointer"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Search</span></button>
+      <button onclick="openYourLibraryModal()" class="flex flex-col items-center gap-0.5 text-emerald-400 hover:text-white cursor-pointer"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Your Library</span></button>
+      <button onclick="showToast('Junubify Hi-Fi Lossless Active')" class="flex flex-col items-center gap-0.5 hover:text-white cursor-pointer"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Premium</span></button>
+      <button onclick="openCatalogueDrawer('for-fans-lithe')" class="flex flex-col items-center gap-0.5 hover:text-white cursor-pointer"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Create</span></button>
+    </nav>
+  </div>
+</div>
+
+<!-- =========================================================================
+     SLIDE-OVER PROFILE & ACCOUNT DRAWER
+========================================================================== -->
+<div id="profile-drawer-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden justify-start" onclick="if(event.target===this) closeProfileDrawer()">
+  <div class="w-full max-w-sm h-full bg-[#121212] border-r border-white/10 flex flex-col justify-between overflow-y-auto p-5 space-y-6 shadow-2xl">
+    <div class="space-y-6">
+      <div class="space-y-3 pb-4 border-b border-white/10">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0"><img id="drawer-profile-avatar" src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="Profile" class="w-12 h-12 rounded-full object-cover border border-emerald-400/40 shrink-0"/><div class="min-w-0"><h3 id="drawer-profile-name" class="text-base font-black text-white truncate">Prototype Protocol</h3><button onclick="showToast('Viewing profile · Juba, South Sudan')" class="text-xs font-semibold text-zinc-400 hover:text-emerald-300 transition cursor-pointer">View profile</button></div></div>
+          <button onclick="closeProfileDrawer()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-zinc-200 flex items-center justify-center text-xs cursor-pointer">✕</button>
+        </div>
+        <div class="grid grid-cols-4 gap-2 pt-2">
+          <button onclick="switchAccount('Prototype Protocol', 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&amp;fit=crop&amp;w=100&amp;q=80')" class="flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-white/5 transition cursor-pointer"><img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&amp;fit=crop&amp;w=100&amp;q=80" alt="Chief Butee" class="w-9 h-9 rounded-full object-cover border border-emerald-400/50"/><span class="text-[10px] font-bold text-zinc-300 truncate w-full text-center">CHIEF BUTEE</span></button>
+          <button onclick="switchAccount('Suavebutrus', '')" class="flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-white/5 transition cursor-pointer"><span class="w-9 h-9 rounded-full bg-emerald-600 text-white font-black text-xs flex items-center justify-center">S</span><span class="text-[10px] font-bold text-zinc-300 truncate w-full text-center">Suavebutrus</span></button>
+          <button onclick="switchAccount('John Doe', '')" class="flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-white/5 transition cursor-pointer"><span class="w-9 h-9 rounded-full bg-purple-500/80 text-white font-black text-xs flex items-center justify-center">J</span><span class="text-[10px] font-bold text-zinc-300 truncate w-full text-center">John Doe</span></button>
+          <button onclick="openAuthModal('signup', 'local')" class="flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-white/5 transition cursor-pointer"><span class="w-9 h-9 rounded-full bg-zinc-800 text-zinc-300 font-bold text-base flex items-center justify-center">+</span><span class="text-[10px] font-bold text-zinc-400 truncate w-full text-center">Add account</span></button>
+        </div>
+        <div id="profile-auth-summary" class="rounded-2xl bg-white/[0.04] border border-white/10 p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2"><span id="profile-role-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">Local Listener</span><span id="profile-account-meta" class="text-[11px] text-zinc-400 truncate">Juba, South Sudan</span></div>
+          <div class="grid grid-cols-2 gap-2"><button onclick="openAuthModal('signin', 'local')" class="py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs transition cursor-pointer">Sign In</button><button onclick="openAuthModal('signup', 'local')" class="py-2 px-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-extrabold text-xs transition cursor-pointer">Sign Up</button></div>
+          <button onclick="openAuthModal('signup', 'artist')" class="w-full py-2 px-3 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-400/35 text-emerald-300 font-extrabold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer"><span>🎤</span><span>Artist Account • Upload Song</span></button>
+        </div>
+      </div>
+      <div class="space-y-1">
+        <button onclick="closeProfileDrawer(); openLikedSongsModal();" class="w-full flex items-center gap-3.5 px-2.5 py-2.5 rounded-xl hover:bg-white/5 text-left transition cursor-pointer"><svg class="w-5 h-5 text-zinc-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="text-sm font-bold text-white">Listening stats</span></button>
+        <button onclick="closeProfileDrawer(); openLikedSongsModal();" class="w-full flex items-center gap-3.5 px-2.5 py-2.5 rounded-xl hover:bg-white/5 text-left transition cursor-pointer"><svg class="w-5 h-5 text-zinc-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="text-sm font-bold text-white">Recents</span></button>
+        <button onclick="closeProfileDrawer(); openCatalogueDrawer('for-fans-lithe');" class="w-full flex items-center gap-3.5 px-2.5 py-2.5 rounded-xl hover:bg-white/5 text-left transition cursor-pointer"><svg class="w-5 h-5 text-zinc-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9v20L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span class="text-sm font-bold text-white">Your Updates</span></button>
+        <button onclick="closeProfileDrawer(); openSettingsModal();" class="w-full flex items-center gap-3.5 px-2.5 py-2.5 rounded-xl hover:bg-white/5 text-left transition cursor-pointer"><svg class="w-5 h-5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="text-sm font-bold text-white">Settings and privacy</span></button>
+      </div>
+      <div class="flex items-center gap-5 pt-2 border-t border-white/10">
+        <button onclick="toggleFriendActivity()" class="flex flex-col items-center gap-1.5 cursor-pointer group"><div class="relative w-12 h-12 rounded-full bg-zinc-800 border border-emerald-400/40 flex items-center justify-center overflow-hidden"><img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&amp;fit=crop&amp;w=100&amp;q=80" alt="Activity" class="w-full h-full object-cover"/></div><span class="text-xs font-bold text-white">Activity</span><span id="drawer-activity-status" class="text-[11px] font-semibold text-zinc-400">On</span></button>
+        <button onclick="shareCurrentTrack()" class="flex flex-col items-center gap-1.5 cursor-pointer group"><div class="w-12 h-12 rounded-full bg-zinc-800 hover:bg-zinc-700 flex items-center justify-center text-zinc-200 text-lg font-bold transition">+</div><span class="text-xs font-bold text-white leading-tight text-center">Invite<br/>friends</span></button>
+      </div>
+    </div>
+  </div>
+</div>
